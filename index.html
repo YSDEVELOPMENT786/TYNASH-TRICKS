@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TYNASH TRICKS | Construction & Home Development</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 10%;
+background:rgb(1, 169, 253);
+color:rgba(210, 17, 17, 0.875);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav h1{
+letter-spacing:2px;
+font-size:22px;
+color:red;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+nav ul li a:hover{
+color:#f4b400;
+}
+
+.menu{
+display:none;
+font-size:25px;
+cursor:pointer;
+}
+
+/* HERO SLIDESHOW */
+
+.hero{
+height:90vh;
+position:relative;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+background-size:cover;
+background-position:center;
+opacity:0;
+transition:1s;
+}
+
+.slide.active{
+opacity:1;
+}
+
+.hero-content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:white;
+text-align:center;
+background:rgba(0,0,0,0.5);
+padding:30px;
+border-radius:10px;
+}
+
+.hero-content h2{
+font-size:45px;
+}
+
+.hero-content button{
+margin-top:20px;
+padding:12px 30px;
+background:#f4b400;
+border:none;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+.hero-content button:hover{
+background:#d99c00;
+}
+
+/* SECTION */
+
+section{
+padding:70px 10%;
+}
+
+.title{
+text-align:center;
+font-size:32px;
+margin-bottom:50px;
+}
+
+/* SERVICES */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.service{
+background:white;
+padding:30px;
+border-radius:10px;
+text-align:center;
+transition:0.4s;
+}
+
+.service:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* PROJECTS */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.project{
+position:relative;
+overflow:hidden;
+}
+
+.project img{
+width:100%;
+display:block;
+border-radius:10px;
+}
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:0.4s;
+}
+
+.project:hover .overlay{
+opacity:1;
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:10px;
+}
+
+/* CONTACT */
+
+.contact form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+}
+
+.contact input,
+.contact textarea{
+padding:12px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.contact button{
+padding:12px;
+border:none;
+background:#111;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+.contact button:hover{
+background:#f4b400;
+}
+
+/* MAP */
+
+.map iframe{
+width:100%;
+height:400px;
+border:0;
+border-radius:10px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav ul{
+display:none;
+flex-direction:column;
+background:#111;
+position:absolute;
+top:60px;
+right:0;
+width:200px;
+}
+
+nav ul.show{
+display:flex;
+}
+
+.menu{
+display:block;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+.hero-content h2{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h1>TYNASH TRICKS</h1>
+
+<div class="menu" onclick="toggleMenu()">☰</div>
+
+<ul id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e')"></div>
+
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd')"></div>
+
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6')"></div>
+
+<div class="hero-content">
+
+<h2>Building The Future With Quality</h2>
+
+<p>Construction & Home Development Experts</p>
+
+<button onclick="scrollContact()">Get Quote</button>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2 class="title">Our Services</h2>
+
+<div class="services">
+
+<div class="service">
+<h3>Residential Construction</h3>
+<p>We build modern homes with quality materials and expert craftsmanship.</p>
+</div>
+
+<div class="service">
+<h3>Renovations</h3>
+<p>Transform and upgrade your property with professional renovation services.</p>
+</div>
+
+<div class="service">
+<h3>Property Development</h3>
+<p>Complete property development solutions from planning to completion.</p>
+</div>
+
+<div class="service">
+<h3>Project Management</h3>
+<p>Efficient planning and management ensuring projects finish on schedule.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<h2 class="title">Our Projects</h2>
+
+<div class="projects">
+
+<div class="project">
+<img src="p1.jpeg">
+<div class="overlay">Modern Home</div>
+</div>
+
+<div class="project">
+<img src="p2.jpeg">
+<div class="overlay">Luxury Interior</div>
+</div>
+
+<div class="project">
+<img src="p3.jpeg">
+<div class="overlay">Commercial Building</div>
+</div>
+
+<div class="project">
+<img src="p4.jpeg">
+<div class="overlay">Residential Project</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="title">About TYNASH TRICKS</h2>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd">
+
+<div>
+
+<p>
+
+TYNASH TRICKS is a professional construction and home development company dedicated to building durable and modern structures.
+
+</p>
+
+<br>
+
+<p>
+
+Our team focuses on quality, innovation, and efficiency to deliver projects that exceed client expectations.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<h2 class="title">Request A Quote</h2>
+
+<form onsubmit="sendWhatsApp(event)">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="text" id="phone" placeholder="Phone Number" required>
+
+<textarea id="message" rows="5" placeholder="Project Details"></textarea>
+
+<button type="submit">Send via WhatsApp</button>
+
+</form>
+
+</section>
+
+<!-- MAP -->
+
+<section class="map">
+
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3455.675572128503!2d30.82073137583164!3d-29.988752374951723!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ef653ec62f39911%3A0xb72909cba9ec044e!2sNtshoyi%20St%2C%20Folweni%20B%2C%20Folweni%2C%204136!5e0!3m2!1sen!2sza!4v1773129201478!5m2!1sen!2sza" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+</section>
+
+<!-- WHATSAPP -->
+
+<a class="whatsapp" href="https://wa.me/27632602189">💬</a>
+
+<footer>
+
+<p>© 2026 TYNASH TRICKS Construction. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+
+/* HERO SLIDER */
+
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+function showSlide(){
+
+slides.forEach(slide=>slide.classList.remove("active"));
+
+index++;
+
+if(index>=slides.length){
+index=0;
+}
+
+slides[index].classList.add("active");
+
+}
+
+setInterval(showSlide,4000);
+
+/* SCROLL */
+
+function scrollContact(){
+document.getElementById("contact").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+/* WHATSAPP FORM */
+
+function sendWhatsApp(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let message=document.getElementById("message").value;
+
+let text=`Hello TYNASH TRICKS,%0AName: ${name}%0APhone: ${phone}%0AProject: ${message}`;
+
+window.open(`https://wa.me/27632602189?text=${text}`);
+
+}
+
+</script>
+
+</body>
+</html>
